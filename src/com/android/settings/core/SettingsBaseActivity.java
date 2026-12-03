@@ -23,6 +23,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.TypedArray;
+import android.graphics.Color;
 import android.graphics.text.LineBreakConfig;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -104,7 +105,7 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
         }
 
         if (isToolbarEnabled() && !isAnySetupWizard) {
-            super.setContentView(R.layout.xd_base_layout);
+            super.setContentView(R.layout.collapsing_toolbar_base_layout);
             mCollapsingToolbarLayout = findViewById(R.id.collapsing_toolbar);
             mAppBarLayout = findViewById(R.id.app_bar);
             if (mCollapsingToolbarLayout != null) {
@@ -120,6 +121,13 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
             disableCollapsingToolbarLayoutScrollingBehavior();
         } else {
             super.setContentView(R.layout.settings_base_layout);
+        }
+
+        final Window window = getWindow();
+        if (window != null) {
+            window.setNavigationBarColor(Color.TRANSPARENT);
+            window.setNavigationBarDividerColor(Color.TRANSPARENT);
+            window.setNavigationBarContrastEnforced(false);
         }
 
         // This is to hide the toolbar from those pages which don't need a toolbar originally.

@@ -20,6 +20,10 @@ import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.content.Intent;
 
+import androidx.preference.Preference;
+import androidx.preference.PreferenceGroup;
+import androidx.preference.PreferenceScreen;
+
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.deviceinfo.BluetoothAddressPreferenceController;
@@ -40,6 +44,7 @@ import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.search.SearchIndexable;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -82,6 +87,62 @@ public class DeviceMoreInfoFragment extends DashboardFragment {
     @Override
     protected int getPreferenceScreenResId() {
         return R.xml.device_more_info;
+    }
+
+    @Override
+    protected void displayResourceTilesToScreen(PreferenceScreen screen) {
+        super.displayResourceTilesToScreen(screen);
+        applyCardLayouts();
+    }
+
+    @Override
+    protected void updatePreferenceStates() {
+        super.updatePreferenceStates();
+        applyCardLayouts();
+    }
+
+    /**
+     * Recomputes top/middle/bottom/single card corners for each category based on currently
+     * visible preferences so hidden device-specific items never leave flat bottom corners.
+     */
+    private void applyCardLayouts() {
+        final PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null) {
+            return;
+        }
+        final int groupCount = screen.getPreferenceCount();
+        for (int i = 0; i < groupCount; i++) {
+            final Preference groupPref = screen.getPreference(i);
+            if (!(groupPref instanceof PreferenceGroup)) {
+                continue;
+            }
+            final PreferenceGroup group = (PreferenceGroup) groupPref;
+            final List<Preference> visiblePrefs = new ArrayList<>();
+            for (int j = 0; j < group.getPreferenceCount(); j++) {
+                final Preference child = group.getPreference(j);
+                if (child != null && child.isVisible()) {
+                    visiblePrefs.add(child);
+                }
+            }
+            visiblePrefs.sort(Comparator.comparingInt(Preference::getOrder));
+            final int size = visiblePrefs.size();
+            for (int k = 0; k < size; k++) {
+                final int layoutRes;
+                if (size == 1) {
+                    layoutRes = R.layout.card_preference_single;
+                } else if (k == 0) {
+                    layoutRes = R.layout.card_preference_top;
+                } else if (k == size - 1) {
+                    layoutRes = R.layout.card_preference_bottom;
+                } else {
+                    layoutRes = R.layout.card_preference_middle;
+                }
+                final Preference pref = visiblePrefs.get(k);
+                if (pref.getLayoutResource() != layoutRes) {
+                    pref.setLayoutResource(layoutRes);
+                }
+            }
+        }
     }
 
     @Override

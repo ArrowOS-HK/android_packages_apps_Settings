@@ -19,8 +19,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="16.0dip"
-    android:layout_marginTop="10.0dip"
-    android:layout_marginBottom="10.0dip"
+    android:layout_marginTop="8.0dip"
+    android:layout_marginBottom="12.0dip"
     android:background="@drawable/hk_about_tile_bg"
     android:gravity="center_vertical"
     android:minHeight="54.0dip"
@@ -34,10 +34,9 @@
         android:layout_height="wrap_content"
         android:layout_weight="1.0"
         android:ellipsize="marquee"
-        android:fontFamily="@*android:string/config_headlineFontFamily"
         android:singleLine="true"
         android:textColor="?android:attr/textColorPrimary"
-        android:textSize="14.0sp" />
+        android:textSize="14.5sp" />
 
     <TextView
         android:id="@android:id/summary"
@@ -57,5 +56,5 @@
         android:layout_height="16.0dip"
         android:layout_marginStart="6.0dip"
         android:src="@drawable/hk_about_chevron_right"
-        app:tint="?android:attr/textColorPrimary" />
+        android:tint="?android:attr/textColorPrimary" />
 </LinearLayout>

@@ -19,6 +19,8 @@ package com.android.settings.deviceinfo.aboutphone
 import android.app.AlertDialog
 import android.app.settings.SettingsEnums
 import android.content.Context
+import android.graphics.Outline
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -26,7 +28,10 @@ import android.os.UserHandle
 import android.os.UserManager
 import android.os.storage.StorageManager
 import android.os.storage.VolumeInfo
+import android.util.TypedValue
 import android.view.View
+import android.view.ViewOutlineProvider
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.preference.PreferenceScreen
@@ -42,6 +47,7 @@ import com.android.settingslib.applications.StorageStatsSource
 import com.android.settingslib.core.AbstractPreferenceController
 import com.android.settingslib.widget.LayoutPreference
 import java.lang.ref.WeakReference
+import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -88,50 +94,97 @@ class AboutDeviceInfoController(
     }
 
     /**
-     * Populates the hero banner: device name on top, ROM title in middle,
-     * "Tiramisu || <Maintainer>" subtitle, and "ArrowOS | 13.1" bottom pill.
+     * Populates the hero banner with dot-matrix ROM branding and either a maintainer-supplied
+     * custom device banner or the default phone_frame preview.
      */
     fun bindHeroViewsFromRoot(rootView: View?) {
         if (rootView == null) return
 
-        rootView.findViewById<TextView>(R.id.about_header_top)?.text =
-            DeviceInfoUtil.getDeviceName(mContext)
-
         rootView.findViewById<TextView>(R.id.about_header_title)?.text =
-            DeviceInfoUtil.getRomName(mContext)
+            DeviceInfoUtil.getRomName(mContext).uppercase(Locale.US)
 
         rootView.findViewById<TextView>(R.id.about_header_subtitle)?.apply {
             visibility = View.VISIBLE
-            text = DeviceInfoUtil.getMaintainerSubtitle()
+            text = DeviceInfoUtil.getHeroVersionSubtitle()
         }
 
-        rootView.findViewById<TextView>(R.id.about_header_pill)?.apply {
-            text = DeviceInfoUtil.getVersionBadgeText(mContext)
-            setOnClickListener {
-                SubSettingLauncher(mContext)
-                    .setDestination(FirmwareVersionSettings::class.java.name)
-                    .setSourceMetricsCategory(SettingsEnums.DEVICEINFO)
-                    .launch()
+        val defaultBanner = rootView.findViewById<View>(R.id.about_banner_default_container)
+        val customBanner = rootView.findViewById<ImageView>(R.id.about_banner_custom_image)
+        val screenClip = rootView.findViewById<View>(R.id.about_banner_screen_clip)
+
+        val cornerPx = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP,
+            20f,
+            mContext.resources.displayMetrics
+        )
+        screenClip?.apply {
+            clipToOutline = true
+            outlineProvider = object : ViewOutlineProvider() {
+                override fun getOutline(view: View, outline: Outline) {
+                    outline.setRoundRect(
+                        0,
+                        0,
+                        view.width,
+                        view.height + cornerPx.toInt(),
+                        cornerPx
+                    )
+                }
             }
+        }
+
+        val useCustomConfig = mContext.resources.getBoolean(R.bool.config_about_custom_device_banner)
+        val customDrawable = try {
+            mContext.getDrawable(R.drawable.hk_about_device_banner)
+        } catch (_: Throwable) {
+            null
+        }
+        val hasCustomOverlayDrawable =
+            customDrawable != null && customDrawable !is GradientDrawable
+
+        if (useCustomConfig || hasCustomOverlayDrawable) {
+            defaultBanner?.visibility = View.GONE
+            customBanner?.apply {
+                if (customDrawable != null) {
+                    setImageDrawable(customDrawable)
+                }
+                visibility = View.VISIBLE
+            }
+        } else {
+            customBanner?.visibility = View.GONE
+            defaultBanner?.visibility = View.VISIBLE
         }
     }
 
     private fun bindCards(screen: PreferenceScreen) {
         val cardsPref = screen.findPreference<LayoutPreference>(KEY_CARDS) ?: return
 
-        cardsPref.findViewById<TextView>(R.id.hk_device_name_value)?.text =
-            DeviceInfoUtil.getDeviceName(mContext)
-
-        cardsPref.findViewById<View>(R.id.hk_about_device_tile)?.setOnClickListener {
-            if (onDeviceTileClicked != null) {
-                onDeviceTileClicked.invoke()
-            } else {
-                screen.findPreference<ClickableDeviceNamePreference>(KEY_DEVICE_NAME)?.openDialog()
+        cardsPref.findViewById<View>(R.id.hk_about_device_tile)?.apply {
+            clipToOutline = true
+            setOnClickListener {
+                if (onDeviceTileClicked != null) {
+                    onDeviceTileClicked.invoke()
+                } else {
+                    screen.findPreference<ClickableDeviceNamePreference>(KEY_DEVICE_NAME)?.openDialog()
+                }
             }
         }
 
+        cardsPref.findViewById<TextView>(R.id.hk_device_name_value)?.text =
+            DeviceInfoUtil.getDeviceName(mContext)
+
+        cardsPref.findViewById<TextView>(R.id.hk_proc_info)?.text = DeviceInfoUtil.getProcessor()
+        cardsPref.findViewById<View>(R.id.processor_click_area)?.setOnClickListener {
+            showProcessorDialog()
+        }
+
+        cardsPref.findViewById<TextView>(R.id.hk_storage_total)?.text =
+            DeviceInfoUtil.getStorageTotal(mContext)
+
         cardsPref.findViewById<TextView>(R.id.hk_storage_summary)?.text =
-            DeviceInfoUtil.getStorageUsedAndTotalFormatted(mContext)
+            mContext.getString(
+                R.string.hk_about_storage_free,
+                DeviceInfoUtil.getStorageFreeFormatted(mContext)
+            )
 
         cardsPref.findViewById<ColorfulRatioBar>(R.id.hk_storage_progress)?.let { bar ->
             updateStorageBar(bar)
@@ -152,13 +205,11 @@ class AboutDeviceInfoController(
     private fun bindSpecCard(screen: PreferenceScreen) {
         val specPref = screen.findPreference<LayoutPreference>(KEY_SPEC) ?: return
 
-        specPref.findViewById<TextView>(R.id.hk_proc_info)?.text = DeviceInfoUtil.getProcessor()
-        specPref.findViewById<View>(R.id.processor_click_area)?.setOnClickListener {
-            showProcessorDialog()
-        }
-
         specPref.findViewById<TextView>(R.id.hk_battery_info)?.text =
             DeviceInfoUtil.getBatteryCapacity()
+
+        specPref.findViewById<TextView>(R.id.hk_display_info)?.text =
+            DeviceInfoUtil.getScreenResolution(mContext)
 
         specPref.findViewById<TextView>(R.id.hk_ram_value)?.text =
             DeviceInfoUtil.getPhysicalRamFormatted()
@@ -178,8 +229,13 @@ class AboutDeviceInfoController(
         specPref.findViewById<TextView>(R.id.hk_camera_info)?.text =
             DeviceInfoUtil.getCameraSummary()
 
-        specPref.findViewById<TextView>(R.id.hk_display_info)?.text =
-            DeviceInfoUtil.getScreenResolution(mContext)
+        specPref.findViewById<TextView>(R.id.hk_rom_version_title)?.text =
+            mContext.getString(R.string.hk_about_rom_version_title, DeviceInfoUtil.getRomName(mContext))
+        specPref.findViewById<TextView>(R.id.hk_rom_version_info)?.text =
+            DeviceInfoUtil.getRomVersionSummary()
+        specPref.findViewById<View>(R.id.rom_version_click_area)?.setOnClickListener {
+            launchFirmwareVersion()
+        }
 
         specPref.findViewById<TextView>(R.id.hk_system_core_info)?.text =
             DeviceInfoUtil.getSystemCoreSummary(mContext)
@@ -195,6 +251,13 @@ class AboutDeviceInfoController(
                 .setSourceMetricsCategory(SettingsEnums.DEVICEINFO)
                 .launch()
         }
+    }
+
+    private fun launchFirmwareVersion() {
+        SubSettingLauncher(mContext)
+            .setDestination(FirmwareVersionSettings::class.java.name)
+            .setSourceMetricsCategory(SettingsEnums.DEVICEINFO)
+            .launch()
     }
 
     private fun updateStorageBar(bar: ColorfulRatioBar) {

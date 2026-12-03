@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 HK Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="395dp"
+    android:height="407dp"
+    android:viewportWidth="395"
+    android:viewportHeight="407">
+    <!-- Hardware bezel with transparent inner screen cutout so wallpaper renders behind -->
+    <path
+        android:fillColor="#FF0E1013"
+        android:fillType="evenOdd"
+        android:pathData="M1 56c0-30.38 24.62-55 55-55h283c30.38 0 55 24.62 55 55v732c0 30.38-24.62 55-55 55h-283c-30.38 0-55-24.62-55-55z M9 56A47 47 0 0 1 56 9H339A47 47 0 0 1 386 56V788A47 47 0 0 1 339 835H56A47 47 0 0 1 9 788Z" />
+    <!-- Metallic outer frame stroke -->
+    <path
+        android:strokeColor="#FF616973"
+        android:strokeWidth="2"
+        android:pathData="M1 56c0-30.38 24.62-55 55-55h283c30.38 0 55 24.62 55 55v732c0 30.38-24.62 55-55 55h-283c-30.38 0-55-24.62-55-55z" />
+    <!-- Top cutout pill, speaker grille, and front camera -->
+    <path
+        android:fillColor="#FF030405"
+        android:pathData="M141.5 37.5c0-8.56 6.94-15.5 15.5-15.5h81c8.56 0 15.5 6.94 15.5 15.5v0c0 8.56-6.94 15.5-15.5 15.5h-81c-8.56 0-15.5-6.94-15.5-15.5z" />
+    <path
+        android:fillColor="#FF16181B"
+        android:pathData="M162 36.5c0-0.83 0.67-1.5 1.5-1.5h44c0.83 0 1.5 0.67 1.5 1.5v0c0 0.83-0.67 1.5-1.5 1.5h-44c-0.83 0-1.5-0.67-1.5-1.5z" />
+    <path
+        android:fillColor="#FF09111A"
+        android:strokeColor="#FF12171D"
+        android:strokeWidth="2"
+        android:pathData="M232.5 33A4.5 4.5 0 1 0 232.5 42 4.5 4.5 0 1 0 232.5 33z" />
+</vector>

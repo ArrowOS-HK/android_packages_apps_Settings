@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 HK Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<resources>
+    <string name="hk_about_version_title">Versi Android</string>
+    <string name="hk_about_more_title">Detail selengkapnya</string>
+    <string name="hk_about_storage_title">Penyimpanan</string>
+    <string name="hk_about_storage_free">%1$s tersedia</string>
+    <string name="hk_about_processor_title">Prosesor</string>
+    <string name="hk_about_processor_dialog_title">Informasi prosesor</string>
+    <string name="hk_about_battery_title">Baterai</string>
+    <string name="hk_about_ram_title">RAM</string>
+    <string name="hk_about_camera_title">Kamera</string>
+    <string name="hk_about_display_title">Tampilan</string>
+    <string name="hk_about_rom_version_title">Versi %1$s</string>
+    <string name="hk_about_android_version_title">Versi Android</string>
+    <string name="hk_about_system_core_title">System Core</string>
+    <string name="hk_about_system_core_value">Trinity Engine</string>
+    <string name="hk_about_trinity_toast">Trinity Engine sedang mengoptimalkan sistem Anda</string>
+    <string name="hk_about_model_title">Model</string>
+    <string name="hk_about_platform_title">Platform</string>
+    <string name="hk_about_ram_total_title">Total RAM</string>
+    <string name="hk_about_hardware_version_title">Versi perangkat keras</string>
+    <string name="hk_about_codename_title">Nama kode perangkat</string>
+</resources>

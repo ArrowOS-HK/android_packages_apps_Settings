@@ -15,5 +15,9 @@
   limitations under the License.
 -->
 <resources>
-    <color name="hk_storage_bar_track">#2bffffff</color>
+    <color name="hk_about_divider">#1CFFFFFF</color>
+    <color name="hk_about_dot_matrix_tint">#9EA0A1AB</color>
+    <color name="hk_about_zram_bg">#10FFFFFF</color>
+    <color name="hk_about_zram_stroke">#3DFFFFFF</color>
+    <color name="hk_storage_bar_track">#40000000</color>
 </resources>

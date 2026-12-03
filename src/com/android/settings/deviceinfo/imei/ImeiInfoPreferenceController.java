@@ -73,17 +73,23 @@ public class ImeiInfoPreferenceController extends BasePreferenceController {
         final Preference preference = screen.findPreference(getPreferenceKey());
         final PreferenceCategory category = screen.findPreference(KEY_PREFERENCE_CATEGORY);
 
+        final int phoneCount = mTelephonyManager.getPhoneCount();
+        if (phoneCount > 1) {
+            preference.setLayoutResource(R.layout.card_preference_middle);
+        }
         mPreferenceList.add(preference);
         updatePreference(preference, 0 /* simSlot */);
 
         final int imeiPreferenceOrder = preference.getOrder();
         // Add additional preferences for each sim in the device
-        for (int simSlotNumber = 1; simSlotNumber < mTelephonyManager.getPhoneCount();
-                simSlotNumber++) {
+        for (int simSlotNumber = 1; simSlotNumber < phoneCount; simSlotNumber++) {
             final Preference multiSimPreference = createNewPreference(screen.getContext());
             multiSimPreference.setOrder(imeiPreferenceOrder + simSlotNumber);
             multiSimPreference.setKey(getPreferenceKey() + simSlotNumber);
-            multiSimPreference.setLayoutResource(R.layout.card_preference_middle);
+            multiSimPreference.setLayoutResource(
+                    simSlotNumber == phoneCount - 1
+                            ? R.layout.card_preference_bottom
+                            : R.layout.card_preference_middle);
             category.addPreference(multiSimPreference);
             mPreferenceList.add(multiSimPreference);
             updatePreference(multiSimPreference, simSlotNumber);

@@ -82,6 +82,34 @@ object DeviceInfoUtil {
         return "${getRomName(context)} | $cleanVersion"
     }
 
+    fun getHeroVersionSubtitle(): String {
+        val rawVersion = firstNonBlankProp("ro.ext.version", "ro.modversion") ?: "13.1"
+        val cleanVersion = rawVersion.removePrefix("v").removePrefix("V").trim().ifEmpty { "13.1" }
+        val edition = resolveRomEdition().uppercase(Locale.US)
+        return "$cleanVersion | $edition"
+    }
+
+    fun getRomVersionSummary(): String {
+        val rawVersion = firstNonBlankProp("ro.ext.version", "ro.modversion") ?: "13.1"
+        val cleanVersion = rawVersion.removePrefix("v").removePrefix("V").trim().ifEmpty { "13.1" }
+        return "$cleanVersion ${resolveRomEdition()}"
+    }
+
+    fun getAndroidVersionSummary(): String {
+        return Build.VERSION.RELEASE_OR_PREVIEW_DISPLAY
+    }
+
+    private fun resolveRomEdition(): String {
+        val rawType = firstNonBlankProp("ro.ext.rom.type", "ro.arrow.type")?.trim() ?: ""
+        return when {
+            rawType.equals("ext", ignoreCase = true) ||
+                rawType.equals("extended", ignoreCase = true) ||
+                rawType.isEmpty() -> "Extended"
+            else -> rawType.lowercase(Locale.US)
+                .replaceFirstChar { it.titlecase(Locale.US) }
+        }
+    }
+
     fun getMaintainer(): String {
         return firstNonBlankProp("ro.ext.maintainer", "ro.device.maintainer") ?: UNKNOWN
     }
@@ -103,7 +131,7 @@ object DeviceInfoUtil {
     fun getProcessor(): String {
         val raw = firstNonBlankProp("ro.ext.processor", "ro.device.chipset") ?: return UNKNOWN
         return raw.replace("_", " ")
-            .replace(Regex("(?i)\\bqualcomm\\s*®?\\s*"), "")
+            .replace("®", "")
             .replace(Regex("\\s+"), " ")
             .trim()
             .ifEmpty { UNKNOWN }
@@ -157,7 +185,7 @@ object DeviceInfoUtil {
     fun getPhysicalRamFormatted(): String {
         val totalRamGB = getPhysicalRamBytes() / ONE_GB_BYTES
         val roundedRamGB = roundToNearestKnownRamSize(totalRamGB)
-        return String.format(Locale.US, "%d.00 GB", roundedRamGB)
+        return String.format(Locale.US, "%d.0 GB", roundedRamGB)
     }
 
     fun getZramFormatted(): String? {
@@ -245,6 +273,14 @@ object DeviceInfoUtil {
         return "$usedGb GB / $totalGb GB"
     }
 
+    /** Formats free internal storage like "100.00 GB". */
+    fun getStorageFreeFormatted(context: Context): String {
+        val (usedBytes, totalBytes) = getRawStorageBytes(context)
+        val freeBytes = (totalBytes - usedBytes).coerceAtLeast(0L)
+        val freeGb = freeBytes / ONE_DECIMAL_GB
+        return String.format(Locale.US, "%.2f GB", freeGb)
+    }
+
     private fun roundMarketingStorageBytes(rawBytes: Long): Long {
         val rawGb = rawBytes / ONE_DECIMAL_GB
         val tiers = intArrayOf(16, 32, 64, 128, 256, 512, 1024, 2048)
@@ -271,7 +307,7 @@ object DeviceInfoUtil {
             "ro.device.battery",
             "persist.sys.device_battery"
         ) ?: return UNKNOWN
-        return if (propBattery.any { it.isLetter() }) propBattery else "$propBattery mAh (TYP)"
+        return if (propBattery.any { it.isLetter() }) propBattery else "$propBattery mAh"
     }
 
     fun getScreenResolution(context: Context): String {
@@ -282,11 +318,10 @@ object DeviceInfoUtil {
             val mode = display?.mode
             val width = mode?.physicalWidth ?: context.resources.displayMetrics.widthPixels
             val height = mode?.physicalHeight ?: context.resources.displayMetrics.heightPixels
-            val hz = (mode?.refreshRate ?: display?.refreshRate ?: 60f).roundToInt()
-            "${width}x${height}, ${hz}Hz"
+            "${maxOf(width, height)} x ${minOf(width, height)}"
         } catch (_: Throwable) {
             val metrics = context.resources.displayMetrics
-            "${metrics.widthPixels}x${metrics.heightPixels}"
+            "${maxOf(metrics.widthPixels, metrics.heightPixels)} x ${minOf(metrics.widthPixels, metrics.heightPixels)}"
         }
     }
 
@@ -297,8 +332,8 @@ object DeviceInfoUtil {
             return UNKNOWN
         }
         val parts = mutableListOf<String>()
-        if (front != null) parts.add(formatPropCamera("Front", front))
         if (rear != null) parts.add(formatPropCamera("Rear", rear))
+        if (front != null) parts.add(formatPropCamera("Front", front))
         return parts.joinToString(" ")
     }
 
@@ -310,7 +345,7 @@ object DeviceInfoUtil {
         val formatted = parts.joinToString(" + ") { part ->
             if (part.contains("mp", ignoreCase = true)) part else "${part}MP"
         }
-        return "$prefix $formatted"
+        return "$prefix: $formatted"
     }
 
     fun getSystemCoreSummary(context: Context): String {

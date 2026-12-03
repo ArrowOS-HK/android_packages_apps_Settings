@@ -18,19 +18,24 @@
     <!-- Device tree overlayable branding -->
     <string name="config_about_rom_name" translatable="false">ArrowOS</string>
     <string name="config_about_brand_name" translatable="false"></string>
+    <!-- Set true (or provide a non-placeholder res/drawable-nodpi/hk_about_device_banner.png) to override default phone_frame -->
+    <bool name="config_about_custom_device_banner">false</bool>
 
     <!-- Ported About Phone UI strings -->
     <string name="hk_about_version_title">Version</string>
-    <string name="hk_about_more_title">More details</string>
+    <string name="hk_about_more_title">More Details</string>
     <string name="hk_about_storage_title">Storage</string>
+    <string name="hk_about_storage_free">%1$s free</string>
     <string name="hk_about_processor_title">Processor</string>
     <string name="hk_about_processor_dialog_title">Processor information</string>
     <string name="hk_about_battery_title">Battery</string>
     <string name="hk_about_ram_title">RAM</string>
     <string name="hk_about_camera_title">Camera</string>
     <string name="hk_about_display_title">Display</string>
+    <string name="hk_about_rom_version_title">%1$s Version</string>
+    <string name="hk_about_android_version_title">Android Version</string>
     <string name="hk_about_system_core_title">System Core</string>
-    <string name="hk_about_system_core_value">Trinity engine</string>
+    <string name="hk_about_system_core_value">Trinity Engine</string>
     <string name="hk_about_trinity_toast">Trinity Engine is actively optimizing your system</string>
     <string name="hk_about_model_title">Model</string>
     <string name="hk_about_platform_title">Platform</string>
@@ -38,8 +43,12 @@
     <string name="hk_about_hardware_version_title">Hardware version</string>
     <string name="hk_about_codename_title">Device codename</string>
 
-    <!-- About Phone colors -->
+    <!-- About Phone light-mode adaptive colors -->
     <color name="hk_about_card_bg">@color/preference_card_background</color>
+    <color name="hk_about_divider">#18000000</color>
+    <color name="hk_about_dot_matrix_tint">#3820242A</color>
+    <color name="hk_about_zram_bg">#08000000</color>
+    <color name="hk_about_zram_stroke">#38000000</color>
     <color name="hk_storage_bar_track">#14000000</color>
     <color name="settings_storage_category_apk">#ffffc014</color>
     <color name="settings_storage_category_app">#ff3448fe</color>
