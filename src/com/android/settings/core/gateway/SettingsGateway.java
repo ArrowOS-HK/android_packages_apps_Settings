@@ -193,6 +193,13 @@ import com.arrow.support.fragments.NotificationSettings;
 import com.arrow.support.fragments.QuickSettings;
 import com.arrow.support.fragments.StatusBarSettings;
 import com.arrow.support.fragments.ThemesSettings;
+import com.arrow.support.fragments.miscellaneous.PixelPropsSettings;
+import com.arrow.support.fragments.miscellaneous.PlayIntegrityFix;
+import com.arrow.support.fragments.miscellaneous.Spoofing;
+import com.arrow.support.fragments.miscellaneous.TensorTargetsSettings;
+import com.arrow.support.fragments.miscellaneous.TrickyStore;
+import com.arrow.support.fragments.miscellaneous.TrickyStoreAppSettings;
+import com.arrow.support.fragments.miscellaneous.UserSelectedAppSpoofSettings;
 
 public class SettingsGateway {
 
@@ -373,7 +380,14 @@ public class SettingsGateway {
             NotificationSettings.class.getName(),
             QuickSettings.class.getName(),
             StatusBarSettings.class.getName(),
-            ThemesSettings.class.getName()
+            ThemesSettings.class.getName(),
+            Spoofing.class.getName(),
+            PlayIntegrityFix.class.getName(),
+            TrickyStore.class.getName(),
+            TrickyStoreAppSettings.class.getName(),
+            PixelPropsSettings.class.getName(),
+            TensorTargetsSettings.class.getName(),
+            UserSelectedAppSpoofSettings.class.getName()
     };
 
     public static final String[] SETTINGS_FOR_RESTRICTED = {
