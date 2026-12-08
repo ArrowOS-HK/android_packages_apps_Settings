@@ -86,6 +86,9 @@ public class BluetoothDashboardFragment extends DashboardFragment {
     public void onAttach(Context context) {
         super.onAttach(context);
         use(BluetoothDeviceRenamePreferenceController.class).setFragment(this);
+        use(AvailableMediaDeviceGroupController.class).init(this);
+        use(ConnectedDeviceGroupController.class).initBluetoothOnly(this);
+        use(PreviouslyConnectedDevicePreferenceController.class).init(this);
     }
 
     @Override

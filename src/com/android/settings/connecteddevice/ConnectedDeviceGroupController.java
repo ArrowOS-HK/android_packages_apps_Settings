@@ -69,7 +69,9 @@ public class ConnectedDeviceGroupController extends BasePreferenceController
             mConnectedUsbDeviceUpdater.registerCallback();
         }
 
-        mConnectedDockUpdater.registerCallback();
+        if (mConnectedDockUpdater != null) {
+            mConnectedDockUpdater.registerCallback();
+        }
     }
 
     @Override
@@ -82,7 +84,9 @@ public class ConnectedDeviceGroupController extends BasePreferenceController
             mConnectedUsbDeviceUpdater.unregisterCallback();
         }
 
-        mConnectedDockUpdater.unregisterCallback();
+        if (mConnectedDockUpdater != null) {
+            mConnectedDockUpdater.unregisterCallback();
+        }
     }
 
     @Override
@@ -103,8 +107,10 @@ public class ConnectedDeviceGroupController extends BasePreferenceController
                 mConnectedUsbDeviceUpdater.initUsbPreference(context);
             }
 
-            mConnectedDockUpdater.setPreferenceContext(context);
-            mConnectedDockUpdater.forceUpdate();
+            if (mConnectedDockUpdater != null) {
+                mConnectedDockUpdater.setPreferenceContext(context);
+                mConnectedDockUpdater.forceUpdate();
+            }
         }
     }
 
@@ -161,6 +167,16 @@ public class ConnectedDeviceGroupController extends BasePreferenceController
                         ? new ConnectedUsbDeviceUpdater(context, fragment, this)
                         : null,
                 connectedDockUpdater);
+    }
+
+    /** Initialize this controller to track only connected Bluetooth devices. */
+    public void initBluetoothOnly(DashboardFragment fragment) {
+        final Context context = fragment.getContext();
+        init(hasBluetoothFeature()
+                        ? new ConnectedBluetoothDeviceUpdater(context, fragment, this)
+                        : null,
+                null,
+                null);
     }
 
     private boolean hasBluetoothFeature() {
