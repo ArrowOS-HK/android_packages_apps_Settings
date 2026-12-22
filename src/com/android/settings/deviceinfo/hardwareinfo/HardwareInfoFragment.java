@@ -73,10 +73,10 @@ public class HardwareInfoFragment extends DashboardFragment {
         }
 
         setText(root, R.id.custom_model_brand_name, DeviceInfoUtil.INSTANCE.getBrandDisplayName(ctx));
-        setText(root, R.id.custom_model_device_value, DeviceInfoUtil.INSTANCE.getHardwareModel());
+        setText(root, R.id.custom_model_device_value, DeviceInfoUtil.INSTANCE.getHardwareModel(ctx));
         setText(root, R.id.custom_model_serial_value, resolveSerialNumber());
         setText(root, R.id.custom_model_platform_value,
-                SystemProperties.get("ro.board.platform", "Unknown"));
+                SystemProperties.get("ro.board.platform", getString(R.string.unknown)));
         setText(root, R.id.custom_model_ram_value, DeviceInfoUtil.INSTANCE.getTotalRam());
         setText(root, R.id.custom_model_hardware_value, resolveHardwareRevision());
         setText(root, R.id.custom_model_codename_value, Build.DEVICE);
@@ -89,7 +89,7 @@ public class HardwareInfoFragment extends DashboardFragment {
         }
     }
 
-    private static String resolveSerialNumber() {
+    private String resolveSerialNumber() {
         try {
             String serial = Build.getSerial();
             if (!TextUtils.isEmpty(serial) && !Build.UNKNOWN.equalsIgnoreCase(serial)) {
@@ -98,16 +98,16 @@ public class HardwareInfoFragment extends DashboardFragment {
         } catch (SecurityException ignored) {
         }
         String propSerial = SystemProperties.get("ro.serialno", "");
-        return !TextUtils.isEmpty(propSerial) ? propSerial : "Unknown";
+        return !TextUtils.isEmpty(propSerial) ? propSerial : getString(R.string.unknown);
     }
 
-    private static String resolveHardwareRevision() {
+    private String resolveHardwareRevision() {
         String rev = SystemProperties.get("ro.boot.hardware.revision", "");
         if (!TextUtils.isEmpty(rev)) {
             return rev;
         }
         String hw = SystemProperties.get("ro.hardware", Build.HARDWARE);
-        return !TextUtils.isEmpty(hw) ? hw : "Unknown";
+        return !TextUtils.isEmpty(hw) ? hw : getString(R.string.unknown);
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
