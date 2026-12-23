@@ -28,6 +28,12 @@
     <string name="hk_about_storage_free">%1$s free</string>
     <string name="hk_about_processor_title">Processor</string>
     <string name="hk_about_processor_dialog_title">Processor information</string>
+    <string name="hk_about_cpu_cores">%1$d cores</string>
+    <string name="hk_about_cpu_frequency">Up to %1$.2f GHz</string>
+    <string name="hk_about_cpu_arch">Architecture: %1$s</string>
+    <string name="hk_about_cpu_platform">Platform: %1$s</string>
+    <string name="hk_about_camera_rear">Rear</string>
+    <string name="hk_about_camera_front">Front</string>
     <string name="hk_about_battery_title">Battery</string>
     <string name="hk_about_ram_title">RAM</string>
     <string name="hk_about_camera_title">Camera</string>

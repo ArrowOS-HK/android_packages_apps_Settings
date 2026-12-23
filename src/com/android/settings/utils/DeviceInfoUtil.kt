@@ -67,8 +67,8 @@ object DeviceInfoUtil {
         return if (!globalName.isNullOrEmpty()) globalName else Build.MODEL
     }
 
-    fun getHardwareModel(): String {
-        return firstNonBlankProp("ro.ext.model") ?: UNKNOWN
+    fun getHardwareModel(context: Context): String {
+        return firstNonBlankProp("ro.ext.model") ?: context.getString(R.string.unknown)
     }
 
     fun getRomName(context: Context): String {
@@ -128,30 +128,33 @@ object DeviceInfoUtil {
         return raw.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.US) else it.toString() }
     }
 
-    fun getProcessor(): String {
-        val raw = firstNonBlankProp("ro.ext.processor", "ro.device.chipset") ?: return UNKNOWN
+    fun getProcessor(context: Context): String {
+        val raw = firstNonBlankProp("ro.ext.processor", "ro.device.chipset") ?: return context.getString(R.string.unknown)
         return raw.replace("_", " ")
             .replace("®", "")
             .replace(Regex("\\s+"), " ")
             .trim()
-            .ifEmpty { UNKNOWN }
+            .ifEmpty { context.getString(R.string.unknown) }
     }
 
-    fun getProcessorDetails(): String {
+    fun getProcessorDetails(context: Context): String {
         firstNonBlankProp("ro.ext.processor.detail")?.let { return it }
         val lines = mutableListOf<String>()
-        lines.add(getProcessor())
+        lines.add(getProcessor(context))
         val cores = Runtime.getRuntime().availableProcessors()
         val maxGhz = readMaxCpuFreqGhz()
-        val freqPart = if (maxGhz != null) String.format(Locale.US, " · Up to %.2f GHz", maxGhz) else ""
-        lines.add("$cores cores$freqPart")
+        val coreCount = context.getString(R.string.hk_about_cpu_cores, cores)
+        lines.add(if (maxGhz == null) coreCount else {
+            val frequency = context.getString(R.string.hk_about_cpu_frequency, maxGhz)
+            "$coreCount · $frequency"
+        })
         val abi = Build.SUPPORTED_ABIS.firstOrNull()
         if (!abi.isNullOrBlank()) {
-            lines.add("Architecture: $abi")
+            lines.add(context.getString(R.string.hk_about_cpu_arch, abi))
         }
         val platform = firstNonBlankProp("ro.board.platform", "ro.hardware")
         if (!platform.isNullOrBlank()) {
-            lines.add("Platform: $platform")
+            lines.add(context.getString(R.string.hk_about_cpu_platform, platform))
         }
         return lines.joinToString("\n")
     }
@@ -301,12 +304,12 @@ object DeviceInfoUtil {
         return ceil(storageGB).toInt()
     }
 
-    fun getBatteryCapacity(): String {
+    fun getBatteryCapacity(context: Context): String {
         val propBattery = firstNonBlankProp(
             "ro.ext.battery",
             "ro.device.battery",
             "persist.sys.device_battery"
-        ) ?: return UNKNOWN
+        ) ?: return context.getString(R.string.unknown)
         return if (propBattery.any { it.isLetter() }) propBattery else "$propBattery mAh"
     }
 
@@ -325,15 +328,15 @@ object DeviceInfoUtil {
         }
     }
 
-    fun getCameraSummary(): String {
+    fun getCameraSummary(context: Context): String {
         val front = firstNonBlankProp("ro.ext.camera.front", "persist.sys.device_camera_info_front")
         val rear = firstNonBlankProp("ro.ext.camera.rear", "persist.sys.device_camera_info_rear")
         if (front == null && rear == null) {
-            return UNKNOWN
+            return context.getString(R.string.unknown)
         }
         val parts = mutableListOf<String>()
-        if (rear != null) parts.add(formatPropCamera("Rear", rear))
-        if (front != null) parts.add(formatPropCamera("Front", front))
+        if (rear != null) parts.add(formatPropCamera(context.getString(R.string.hk_about_camera_rear), rear))
+        if (front != null) parts.add(formatPropCamera(context.getString(R.string.hk_about_camera_front), front))
         return parts.joinToString(" ")
     }
 
