@@ -172,7 +172,7 @@ class AboutDeviceInfoController(
         cardsPref.findViewById<TextView>(R.id.hk_device_name_value)?.text =
             DeviceInfoUtil.getDeviceName(mContext)
 
-        cardsPref.findViewById<TextView>(R.id.hk_proc_info)?.text = DeviceInfoUtil.getProcessor()
+        cardsPref.findViewById<TextView>(R.id.hk_proc_info)?.text = DeviceInfoUtil.getProcessor(mContext)
         cardsPref.findViewById<View>(R.id.processor_click_area)?.setOnClickListener {
             showProcessorDialog()
         }
@@ -206,7 +206,7 @@ class AboutDeviceInfoController(
         val specPref = screen.findPreference<LayoutPreference>(KEY_SPEC) ?: return
 
         specPref.findViewById<TextView>(R.id.hk_battery_info)?.text =
-            DeviceInfoUtil.getBatteryCapacity()
+            DeviceInfoUtil.getBatteryCapacity(mContext)
 
         specPref.findViewById<TextView>(R.id.hk_display_info)?.text =
             DeviceInfoUtil.getScreenResolution(mContext)
@@ -227,7 +227,7 @@ class AboutDeviceInfoController(
         }
 
         specPref.findViewById<TextView>(R.id.hk_camera_info)?.text =
-            DeviceInfoUtil.getCameraSummary()
+            DeviceInfoUtil.getCameraSummary(mContext)
 
         specPref.findViewById<TextView>(R.id.hk_rom_version_title)?.text =
             mContext.getString(R.string.hk_about_rom_version_title, DeviceInfoUtil.getRomName(mContext))
@@ -244,7 +244,7 @@ class AboutDeviceInfoController(
         }
 
         specPref.findViewById<TextView>(R.id.hk_model_info)?.text =
-            DeviceInfoUtil.getHardwareModel()
+            DeviceInfoUtil.getHardwareModel(mContext)
         specPref.findViewById<View>(R.id.model_info_click_area)?.setOnClickListener {
             SubSettingLauncher(mContext)
                 .setDestination(HardwareInfoFragment::class.java.name)
@@ -371,7 +371,7 @@ class AboutDeviceInfoController(
     private fun showProcessorDialog() {
         AlertDialog.Builder(mContext)
             .setTitle(R.string.hk_about_processor_dialog_title)
-            .setMessage(DeviceInfoUtil.getProcessorDetails())
+            .setMessage(DeviceInfoUtil.getProcessorDetails(mContext))
             .setPositiveButton(android.R.string.ok, null)
             .show()
     }

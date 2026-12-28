@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright 2025 HK Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <string name="arrow_dashboard_account">Tài khoản</string>
+    <string name="arrow_dashboard_connection_sharing">Kết nối và chia sẻ</string>
+    <string name="arrow_dashboard_display">Màn hình</string>
+    <string name="arrow_dashboard_battery">Pin</string>
+    <string name="arrow_dashboard_sound">Âm thanh</string>
+    <string name="arrow_dashboard_apps">Ứng dụng</string>
+    <string name="arrow_dashboard_notif">Thông báo</string>
+    <string name="arrow_dashboard_storage">Bộ nhớ</string>
+    <string name="arrow_dashboard_privacy">Quyền riêng tư</string>
+    <string name="arrow_dashboard_location">Vị trí</string>
+    <string name="arrow_dashboard_security">Bảo mật</string>
+    <string name="arrow_dashboard_accessibility">Trợ năng</string>
+    <string name="arrow_dashboard_system">Khác</string>
+    <string name="arrow_dashboard_support">Hỗ trợ</string>
+    <string name="arrow_dashboard_profile_greeting">Xin chào, <xliff:g id="name" example="Alex">%1$s</xliff:g>!</string>
+    <string name="arrow_dashboard_profile_summary_default">Tiếp sức cho Tiramisu</string>
+    <string name="arrow_dashboard_profile_edit_title">Chỉnh sửa hồ sơ</string>
+    <string name="arrow_dashboard_profile_name_hint">Tên</string>
+    <string name="arrow_dashboard_profile_status_hint">Trạng thái</string>
+    <string name="storage_summary_free">Còn trống <xliff:g id="free" example="42 GB">%1$s</xliff:g></string>
+</resources>

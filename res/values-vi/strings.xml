@@ -169,8 +169,7 @@
     <string name="previous_connected_see_all" msgid="7759413145713251328">"Xem tất cả"</string>
     <string name="date_and_time" msgid="1788358029823431692">"Ngày và giờ"</string>
     <string name="choose_timezone" msgid="1450780665958642147">"Chọn múi giờ"</string>
-    <!-- no translation found for intent_sender_data_label (1733806423295725392) -->
-    <skip />
+    <string name="intent_sender_data_label"><xliff:g id="data">Dữ liệu:</xliff:g></string>
     <string name="intent_sender_sendbroadcast_text" msgid="3202857258557610646">"Gửi <xliff:g id="BROADCAST">broadcast</xliff:g>"</string>
     <string name="intent_sender_action_label" msgid="257853357827275530">"<xliff:g id="ACTION">Action</xliff:g>:"</string>
     <string name="intent_sender_startactivity_text" msgid="519934560779343541">"Bắt đầu <xliff:g id="ACTIVITY">activity</xliff:g>"</string>
@@ -6004,4 +6003,11 @@ Tính năng mở khóa bằng khuôn mặt hoạt động hiệu quả nhất kh
     <string name="security_settings_face_enroll_too_hot_message">Không thể hoàn tất việc thiết lập tính năng Mở khóa bằng khuôn mặt do điện thoại quá nóng. Hãy chờ điện thoại nguội bớt rồi thử lại sau.</string>
     <string name="security_settings_face_enroll_too_hot_skip_face_unlock">Bỏ qua tính năng Mở khóa bằng khuôn mặt</string>
     <string name="security_settings_face_enroll_too_hot_title">Điện thoại quá nóng</string>
+    <string name="debug_intent_sender_label">Gỡ lỗi trình gửi Intent</string>
+    <string name="bluetooth_pairing_confirmation_title">Kiểm tra mã ghép nối</string>
+    <string name="bluetooth_pairing_confirmation_msg">Kiểm tra xem mã này có khớp với mã trên <xliff:g id="device_name" example="device_name">%1$s</xliff:g> hay không.\n\nĐể bảo mật, đừng nhập mã này vào bất kỳ đâu.</string>
+    <string name="testing_sim_toolkit">Bộ công cụ SIM</string>
+    <string name="platform_compat_target_sdk_title">Bật khi targetSdkVersion ≥ <xliff:g id="number" example="29">%d</xliff:g></string>
+    <string name="force_lte_ca">Buộc bật LTE CA</string>
+    <string name="force_lte_ca_summary">Buộc sử dụng tính năng gộp sóng mang LTE</string>
 </resources>
